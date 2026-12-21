@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save the date</title>
+<meta name="claude:search" content="A save-the-date page announcing the date of a small gathering. A full-screen misty mountain landscape carries a large Save the Date heading, the date in English and two names around a translucent ampersand. Below are the date and venue in Japanese, a short message, a link to add the date to a calendar, and the venue address with a button that opens Google Maps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b2120;--ink:#f4f1ea;--soft:#c9cbc2;--accent:#d9c7a7;--serif:"Cormorant Garamond","Shippori Mincho",Georgia,serif;--jp:"Shippori Mincho","Hiragino Mincho ProN",serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.8 var(--jp);overflow-x:clip}
+.hero{position:relative;min-height:100svh;display:grid;place-items:start center;overflow:hidden;text-align:center}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(#0000 55%,#1b2120)}
+.title{position:relative;padding:clamp(64px,13vh,140px) 16px 0;width:100%}
+.names{position:relative;display:inline-block;padding:0 1em}
+.amp{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:italic 400 clamp(150px,30vw,260px)/1 var(--serif);color:#fff;opacity:.22;pointer-events:none}
+.names p{position:relative;margin:0;font:500 clamp(22px,4.6vw,36px)/1.9 var(--serif);letter-spacing:.2em;text-transform:uppercase}
+.when{margin:clamp(28px,6vh,56px) 0 0;font:400 clamp(17px,2.6vw,22px)/1.6 var(--serif);letter-spacing:.08em}
+.when span{display:block}
+.follow{margin:clamp(20px,4vh,36px) 0 0;font:italic 400 clamp(17px,2.4vw,21px) var(--serif);letter-spacing:.12em}
+.follow small{display:block;font:13px var(--jp);letter-spacing:.1em;font-style:normal;color:var(--soft)}
+.band{padding:clamp(48px,8vw,96px) max(5vw,16px);text-align:center}
+.count{display:flex;justify-content:center;gap:clamp(18px,5vw,56px);flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.count b{display:block;font:400 clamp(44px,9vw,76px)/1 var(--serif);color:var(--accent)}
+.count span{font-size:14px;color:var(--soft);letter-spacing:.1em}
+.msg{max-width:34em;margin:0 auto;font-size:16px;line-height:2.1}
+.msg h2{font:italic 400 clamp(30px,5vw,44px)/1.1 var(--serif);margin:0 0 .8em;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 28px;border:1px solid var(--accent);color:var(--ink);text-decoration:none;font:15px var(--jp);letter-spacing:.1em}
+.btn:hover,.btn:focus-visible{background:var(--accent);color:#1b2120;outline:none}
+.note{margin:0;padding:20px 16px 32px;text-align:center;font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.title{animation:rise 1.6s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(12px)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa29e"/><stop offset="1" stop-color="#c7c9bf"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d655c"/><stop offset="1" stop-color="#8d9182"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f33"/><stop offset="1" stop-color="#5b5a3c"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c7f4c"/><stop offset="1" stop-color="#5d5634"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6738"/><stop offset="1" stop-color="#2d2f22"/></linearGradient>
+    </defs>
+    <rect width="1000" height="1400" fill="url(#sky)"/>
+    <path d="M0 520 C120 430 200 380 300 300 C360 250 420 120 470 90 C520 60 560 130 600 80 C650 20 720 40 780 110 C850 190 900 300 1000 360 L1000 1400 L0 1400Z" fill="url(#far)"/>
+    <path d="M470 90 C520 60 560 130 600 80 L560 300 C540 240 500 200 470 90Z" fill="#454b41" opacity=".6"/>
+    <path d="M0 700 C140 640 230 560 330 520 C450 470 520 420 620 450 C760 490 860 560 1000 560 L1000 1400 L0 1400Z" fill="url(#mid)"/>
+    <path d="M0 830 C200 760 380 720 560 740 C760 760 880 820 1000 800 L1000 1400 L0 1400Z" fill="url(#hill)"/>
+    <path d="M60 860 q30 -20 60 0 q-30 12 -60 0Z M700 790 q40 -24 80 0 q-40 14 -80 0Z M260 930 q26 -16 52 0 q-26 10 -52 0Z" fill="#4a4a3a" opacity=".7"/>
+    <path d="M0 1020 C220 960 420 950 620 990 C800 1025 900 1000 1000 980 L1000 1400 L0 1400Z" fill="url(#near)"/>
+    <g stroke="#a99a60" stroke-width="2" opacity=".55" fill="none">
+      <path d="M80 1180 q6 -40 18 -70 M120 1200 q-4 -50 10 -86 M820 1160 q8 -44 22 -74 M880 1190 q-6 -46 8 -80 M450 1240 q6 -50 18 -84 M500 1250 q-6 -40 8 -70"/>
+    </g>
+  </svg>
+  <div class="veil"></div>
+  <div class="title">
+    <h1 style="margin:0;font:italic 400 clamp(46px,12vw,96px)/1.05 var(--serif);letter-spacing:.02em;color:var(--ink);text-shadow:0 2px 18px rgba(0,0,0,.35)">Save the Date</h1>
+    <p style="margin:.5em 0 clamp(18px,4vh,40px);font:400 clamp(17px,3.6vw,24px)/1.4 var(--serif);letter-spacing:.18em;color:var(--ink);text-shadow:0 1px 12px rgba(0,0,0,.4)">Saturday, July 3, 2027</p>
+    <div class="names">
+      <span class="amp">&amp;</span>
+      <p>Hayato Matsumoto</p>
+      <p>Suzuka Kume</p>
+    </div>
+  </div>
+</header>
+
+
+<section class="band">
+  <div class="msg">
+    <p style="margin-top:0;font-family:var(--jp);letter-spacing:.1em" class="when"><span>2027年7月3日（土）</span><span>旧グッゲンハイム邸（神戸・塩屋）</span></p>
+    <p>皆さまいかがお過ごしでしょうか。<br>私たちは、たくさんの巡り合わせに<br>支えられて、ここまで歩いてきました。<br>人生の節目に、感謝を込めて、<br>これからも一緒に歩いていきたい<br>大切な皆さまをお招きして、<br>小さなご縁の席を設けることになりました。<br>かたひじはらないで、<br>ほっこり過ごしてもらえるひとときに<br>したいと考えています。<br>まずは日にちだけ、先にお知らせいたします。<br>正式なご招待は、あらためてお送りします。</p>
+    <p class="follow" style="font-style:normal"><small>招待状は後日お送りします</small></p>
+    <a class="btn" id="cal" href="#" style="margin-top:12px">カレンダーに入れる</a>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="msg">
+    <p style="margin:0;font-size:17px;letter-spacing:.1em">会場</p>
+    <p style="margin:0 0 18px;font-size:14px;line-height:1.9;color:var(--soft)">旧グッゲンハイム邸<br>神戸市垂水区塩屋町3丁目5-17<br>JR・山陽電車 塩屋駅から徒歩5分</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%97%A7%E3%82%B0%E3%83%83%E3%82%B2%E3%83%B3%E3%83%8F%E3%82%A4%E3%83%A0%E9%82%B8%20%E7%A5%9E%E6%88%B8%E5%B8%82%E5%9E%82%E6%B0%B4%E5%8C%BA%E5%A1%A9%E5%B1%8B%E7%94%BA3%E4%B8%81%E7%9B%AE5-17" target="_blank" rel="noopener">地図を開く（Googleマップ）</a>
+  </div>
+</section>
+
+<p class="note">見本の内容です（お相手のお名前・日付・場所・写真・文面はあとで差し替えます）</p>
+
+<script>
+{
+  const DAY = new Date(2027, 6, 3, 12, 0); // 2027年7月3日（土）。時刻12:00は仮
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const next = new Date(DAY); next.setDate(next.getDate() + 1);
+  document.getElementById('cal').href =
+    'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+    encodeURIComponent('Save the date') + `&dates=${ymd(DAY)}/${ymd(next)}`;
+}
+</script>
+</body>
+</html>
