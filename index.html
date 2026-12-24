@@ -18,11 +18,12 @@ body{background:var(--bg);color:var(--ink);font:600 16px/1.8 var(--jp);overflow-
 .slides{position:absolute;inset:0;background:#e9e5dc}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.8s ease}
 .slides img.on{opacity:1}
+@media (min-aspect-ratio:1/1){.slides img:not(:nth-child(4)){object-position:center 20%}}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(rgba(247,244,238,.72) 0,rgba(247,244,238,.45) 32%,rgba(247,244,238,.05) 55%,rgba(247,244,238,.05) 80%,#f7f4ee 100%)}
-.title{position:relative;padding:clamp(64px,13vh,140px) 16px 0;width:100%}
+.title{position:relative;padding:3svh 16px 0;width:100%}
 .names{position:relative;display:inline-block;padding:0 1em}
-.amp{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:italic 400 clamp(150px,30vw,260px)/1 var(--serif);color:var(--accent);opacity:.18;pointer-events:none}
-.names p{position:relative;text-shadow:0 0 12px rgba(255,255,255,.8);margin:0;font:600 clamp(22px,4.6vw,36px)/1.9 var(--serif);letter-spacing:.2em;text-transform:uppercase}
+.amp{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:italic 400 clamp(64px,13svh,130px)/1 var(--serif);color:var(--accent);opacity:.18;pointer-events:none}
+.names p{position:relative;text-shadow:0 0 12px rgba(255,255,255,.8);margin:0;font:600 clamp(14px,min(4.6vw,2.6svh),24px)/1.35 var(--serif);letter-spacing:.16em;white-space:nowrap;text-transform:uppercase}
 .when{margin:clamp(28px,6vh,56px) 0 0;font:600 clamp(17px,2.6vw,22px)/1.6 var(--serif);letter-spacing:.08em}
 .when span{display:block}
 .follow{margin:clamp(20px,4vh,36px) 0 0;font:italic 400 clamp(17px,2.4vw,21px) var(--serif);letter-spacing:.12em}
@@ -56,8 +57,8 @@ body{background:var(--bg);color:var(--ink);font:600 16px/1.8 var(--jp);overflow-
   </div>
   <div class="veil"></div>
   <div class="title">
-    <h1 style="margin:0;font:italic 500 clamp(46px,12vw,96px)/1.05 var(--serif);letter-spacing:.02em;color:var(--ink);text-shadow:0 0 18px rgba(255,255,255,.8)">Save the Date</h1>
-    <p style="margin:.5em 0 clamp(18px,4vh,40px);font:600 clamp(17px,3.6vw,24px)/1.4 var(--serif);letter-spacing:.18em;color:var(--ink);text-shadow:0 0 12px rgba(255,255,255,.8)">Saturday, July 3, 2027</p>
+    <h1 style="margin:0;font:italic 500 clamp(30px,min(10.5vw,6svh),64px)/1.05 var(--serif);letter-spacing:.02em;color:var(--ink);text-shadow:0 0 18px rgba(255,255,255,.8)">Save the Date</h1>
+    <p style="margin:.2em 0 1svh;font:600 clamp(13px,min(4vw,2.3svh),20px)/1.4 var(--serif);letter-spacing:.18em;color:var(--ink);text-shadow:0 0 12px rgba(255,255,255,.8)">Saturday, July 3, 2027</p>
     <div class="names">
       <span class="amp">&amp;</span>
       <p>Hayato Matsumoto</p>
