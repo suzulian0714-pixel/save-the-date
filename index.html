@@ -15,7 +15,10 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:600 16px/1.8 var(--jp);overflow-x:clip}
 .hero{position:relative;min-height:100svh;display:grid;place-items:start center;overflow:hidden;text-align:center}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .veil{position:absolute;inset:0;background:linear-gradient(rgba(247,244,238,.62),rgba(247,244,238,.62) 55%,#f7f4ee)}
+.slides{position:absolute;inset:0;background:#e9e5dc}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.8s ease}
+.slides img.on{opacity:1}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(rgba(247,244,238,.72) 0,rgba(247,244,238,.45) 32%,rgba(247,244,238,.05) 55%,rgba(247,244,238,.05) 80%,#f7f4ee 100%)}
 .title{position:relative;padding:clamp(64px,13vh,140px) 16px 0;width:100%}
 .names{position:relative;display:inline-block;padding:0 1em}
 .amp{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:italic 400 clamp(150px,30vw,260px)/1 var(--serif);color:var(--accent);opacity:.18;pointer-events:none}
@@ -41,25 +44,16 @@ body{background:var(--bg);color:var(--ink);font:600 16px/1.8 var(--jp);overflow-
 </head>
 <body>
 <header class="hero">
-  <svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa29e"/><stop offset="1" stop-color="#c7c9bf"/></linearGradient>
-      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d655c"/><stop offset="1" stop-color="#8d9182"/></linearGradient>
-      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f33"/><stop offset="1" stop-color="#5b5a3c"/></linearGradient>
-      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c7f4c"/><stop offset="1" stop-color="#5d5634"/></linearGradient>
-      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6738"/><stop offset="1" stop-color="#2d2f22"/></linearGradient>
-    </defs>
-    <rect width="1000" height="1400" fill="url(#sky)"/>
-    <path d="M0 520 C120 430 200 380 300 300 C360 250 420 120 470 90 C520 60 560 130 600 80 C650 20 720 40 780 110 C850 190 900 300 1000 360 L1000 1400 L0 1400Z" fill="url(#far)"/>
-    <path d="M470 90 C520 60 560 130 600 80 L560 300 C540 240 500 200 470 90Z" fill="#454b41" opacity=".6"/>
-    <path d="M0 700 C140 640 230 560 330 520 C450 470 520 420 620 450 C760 490 860 560 1000 560 L1000 1400 L0 1400Z" fill="url(#mid)"/>
-    <path d="M0 830 C200 760 380 720 560 740 C760 760 880 820 1000 800 L1000 1400 L0 1400Z" fill="url(#hill)"/>
-    <path d="M60 860 q30 -20 60 0 q-30 12 -60 0Z M700 790 q40 -24 80 0 q-40 14 -80 0Z M260 930 q26 -16 52 0 q-26 10 -52 0Z" fill="#4a4a3a" opacity=".7"/>
-    <path d="M0 1020 C220 960 420 950 620 990 C800 1025 900 1000 1000 980 L1000 1400 L0 1400Z" fill="url(#near)"/>
-    <g stroke="#a99a60" stroke-width="2" opacity=".55" fill="none">
-      <path d="M80 1180 q6 -40 18 -70 M120 1200 q-4 -50 10 -86 M820 1160 q8 -44 22 -74 M880 1190 q-6 -46 8 -80 M450 1240 q6 -50 18 -84 M500 1250 q-6 -40 8 -70"/>
-    </g>
-  </svg>
+  <div class="slides" aria-hidden="true">
+    <img src="hero-1.webp" alt="" class="on" fetchpriority="high" decoding="async">
+    <img src="hero-2.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-3.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-4.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-5.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-6.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-7.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-8.webp" alt="" loading="lazy" decoding="async">
+  </div>
   <div class="veil"></div>
   <div class="title">
     <h1 style="margin:0;font:italic 500 clamp(46px,12vw,96px)/1.05 var(--serif);letter-spacing:.02em;color:var(--ink);text-shadow:0 0 18px rgba(255,255,255,.8)">Save the Date</h1>
@@ -101,6 +95,9 @@ body{background:var(--bg);color:var(--ink);font:600 16px/1.8 var(--jp);overflow-
     'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
     encodeURIComponent('Save the date') + `&dates=${ymd(DAY)}/${ymd(next)}`;
 }
+</script>
+<script>
+(()=>{const im=[...document.querySelectorAll(".slides img")];let i=0;im.slice(1).forEach(e=>{e.loading="eager"});setInterval(()=>{im[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on")},5000)})();
 </script>
 </body>
 </html>
